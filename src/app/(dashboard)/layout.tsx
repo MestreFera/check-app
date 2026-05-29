@@ -29,7 +29,7 @@ export default function DashboardLayout({
   }
 
   return (
-    <div className="min-h-screen mesh-bg text-slate-900 dark:text-slate-100 font-sans">
+    <div className="min-h-screen bg-slate-50 dark:bg-zinc-950 text-slate-900 dark:text-slate-100 font-sans">
       <Sidebar />
       <div className="lg:pl-[260px] flex flex-col min-h-screen">
         <Topbar />

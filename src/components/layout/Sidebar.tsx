@@ -32,13 +32,13 @@ export function Sidebar() {
   const { user, logout } = useAuth();
 
   return (
-    <aside className="hidden lg:flex flex-col w-[280px] h-screen fixed top-0 left-0 bg-white/70 dark:bg-zinc-900/70 backdrop-blur-xl text-slate-600 dark:text-zinc-400 border-r border-slate-200/50 dark:border-white/5 z-30 transition-all duration-300">
-      <div className="h-[72px] flex items-center px-6 border-b border-slate-200/50 dark:border-white/5">
+    <aside className="hidden lg:flex flex-col w-[260px] h-screen fixed top-0 left-0 bg-white dark:bg-zinc-950 text-slate-600 dark:text-slate-400 border-r border-slate-200 dark:border-zinc-800 z-30 transition-all duration-300">
+      <div className="h-[64px] flex items-center px-6 border-b border-slate-200 dark:border-zinc-800">
         <Link href="/dashboard" className="flex items-center gap-2 group transition-opacity">
-          <div className="relative flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-500/10 group-hover:bg-indigo-500/20 transition-colors">
-            <CheckSquare className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
+          <div className="relative flex items-center justify-center w-8 h-8 rounded-md bg-blue-600 transition-colors">
+            <CheckSquare className="h-5 w-5 text-white" />
           </div>
-          <span className="text-xl font-bold font-heading tracking-tight text-slate-900 dark:text-white">CheckOps</span>
+          <span className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">CheckOps</span>
         </Link>
       </div>
 
@@ -46,7 +46,7 @@ export function Sidebar() {
         <div className="text-xs font-semibold text-slate-400 dark:text-zinc-500 uppercase tracking-wider mb-4 px-3">
           Menu Principal
         </div>
-        <nav className="space-y-1.5">
+        <nav className="space-y-1">
           {MENU_ITEMS.map((item) => {
             const isActive = pathname.startsWith(item.href);
             return (
@@ -54,19 +54,19 @@ export function Sidebar() {
                 key={item.name}
                 href={item.href}
                 className={cn(
-                  "flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-300 group relative",
+                  "flex items-center gap-3 px-3 py-2 text-sm rounded-md transition-colors group relative",
                   isActive 
-                    ? "bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 font-medium shadow-sm" 
-                    : "hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white"
+                    ? "bg-slate-100 dark:bg-zinc-800 text-slate-900 dark:text-white font-medium" 
+                    : "hover:bg-slate-50 dark:hover:bg-zinc-900 hover:text-slate-900 dark:hover:text-white"
                 )}
               >
                 <item.icon className={cn(
-                  "h-5 w-5 flex-shrink-0 transition-colors",
-                  isActive ? "text-indigo-600 dark:text-indigo-400" : "text-slate-400 group-hover:text-slate-600 dark:group-hover:text-zinc-300"
+                  "h-4 w-4 flex-shrink-0 transition-colors",
+                  isActive ? "text-blue-600 dark:text-blue-500" : "text-slate-400 group-hover:text-slate-500 dark:group-hover:text-slate-300"
                 )} />
                 {item.name}
                 {isActive && (
-                  <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1.5 h-8 bg-gradient-to-b from-indigo-500 to-violet-500 rounded-r-full shadow-glow" />
+                  <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 bg-blue-600 rounded-r-full" />
                 )}
               </Link>
             );
@@ -76,41 +76,44 @@ export function Sidebar() {
         <div className="mt-8 text-xs font-semibold text-slate-400 dark:text-zinc-500 uppercase tracking-wider mb-4 px-3">
           Sistema
         </div>
-        <nav className="space-y-1.5">
+        <nav className="space-y-1">
           <Link
             href="/configuracoes"
             className={cn(
-              "flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-300 group relative",
+              "flex items-center gap-3 px-3 py-2 text-sm rounded-md transition-colors group relative",
               pathname.startsWith('/configuracoes')
-                ? "bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 font-medium shadow-sm" 
-                : "hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white"
+                ? "bg-slate-100 dark:bg-zinc-800 text-slate-900 dark:text-white font-medium" 
+                : "hover:bg-slate-50 dark:hover:bg-zinc-900 hover:text-slate-900 dark:hover:text-white"
             )}
           >
-            <Settings className="h-5 w-5 flex-shrink-0 text-slate-400 group-hover:text-slate-600 dark:group-hover:text-zinc-300" />
+            <Settings className={cn(
+              "h-4 w-4 flex-shrink-0 transition-colors",
+              pathname.startsWith('/configuracoes') ? "text-blue-600 dark:text-blue-500" : "text-slate-400 group-hover:text-slate-500 dark:group-hover:text-slate-300"
+            )} />
             Configurações
             {pathname.startsWith('/configuracoes') && (
-              <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1.5 h-8 bg-gradient-to-b from-indigo-500 to-violet-500 rounded-r-full shadow-glow" />
+              <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 bg-blue-600 rounded-r-full" />
             )}
           </Link>
         </nav>
       </div>
 
-      <div className="p-4 border-t border-slate-200/50 dark:border-white/5">
-        <div className="flex items-center gap-3 px-3 py-2 mb-2 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-100 dark:border-white/5">
-          <div className="h-9 w-9 rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white font-bold text-sm shadow-md">
+      <div className="p-4 border-t border-slate-200 dark:border-zinc-800">
+        <div className="flex items-center gap-3 px-3 py-2 mb-2 rounded-md hover:bg-slate-50 dark:hover:bg-zinc-900 transition-colors">
+          <div className="h-8 w-8 rounded-full bg-slate-900 dark:bg-slate-100 flex items-center justify-center text-white dark:text-slate-900 font-bold text-xs">
             {user?.nome.substring(0, 2).toUpperCase()}
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-sm font-medium text-slate-900 dark:text-white truncate">{user?.nome}</p>
-            <p className="text-xs text-slate-500 dark:text-zinc-400 truncate capitalize">{user?.role}</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400 truncate capitalize">{user?.role}</p>
           </div>
         </div>
         <button
           onClick={logout}
-          className="flex w-full items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-zinc-400 hover:bg-red-50 dark:hover:bg-red-500/10 hover:text-red-600 dark:hover:text-red-400 transition-all duration-300"
+          className="flex w-full items-center gap-3 px-3 py-2 text-sm rounded-md text-slate-500 dark:text-slate-400 hover:bg-red-50 dark:hover:bg-red-900/20 hover:text-red-600 dark:hover:text-red-400 transition-colors"
         >
-          <LogOut className="h-5 w-5 flex-shrink-0" />
-          <span className="text-sm font-medium">Sair da conta</span>
+          <LogOut className="h-4 w-4 flex-shrink-0" />
+          <span className="font-medium">Sair da conta</span>
         </button>
       </div>
     </aside>
